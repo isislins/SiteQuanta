@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instituto QUANTA — Tecnologias Quânticas · UFPE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14163a; --muted:#61648a; --dim:#9497b5; --line:#e7e7f1;
+  --bg:#ffffff; --alt:#f6f6fb; --soft:#efedff;
+  --primary:#4b39e8; --night:#0b0d2c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1100px,100% - 48px);margin-inline:auto}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.12em;font-size:1rem}
+.brand svg{width:28px;height:28px;color:var(--night)}
+.brand small{font-weight:500;letter-spacing:0;color:var(--muted);font-size:.78rem;margin-left:2px}
+.menu{display:flex;gap:2px;list-style:none}
+.menu a{display:block;padding:7px 12px;border-radius:8px;font-size:.88rem;font-weight:500;color:var(--muted)}
+.menu a:hover,.menu a.active{color:var(--ink);background:var(--alt)}
+.burger{display:none;width:40px;height:40px;border-radius:10px;align-items:center;justify-content:center}
+.burger i,.burger i:before,.burger i:after{display:block;width:18px;height:2px;background:var(--ink);position:relative;transition:.25s}
+.burger i:before,.burger i:after{content:"";position:absolute}
+.burger i:before{top:-6px}.burger i:after{top:6px}
+body.open .burger i{background:transparent}
+body.open .burger i:before{top:0;transform:rotate(45deg)}
+body.open .burger i:after{top:0;transform:rotate(-45deg)}
+
+/* hero */
+.hero{background:var(--night);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding:96px 0 104px}
+.kicker{font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#a9a3ff}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1;font-weight:300;margin:16px 0 20px;letter-spacing:-.02em}
+.hero h1 b{display:block;font-weight:800;letter-spacing:.06em}
+.hero p{color:#c9cae6;max-width:44ch;font-size:1.08rem}
+.hero svg.sym{width:min(300px,70%);justify-self:center;color:#fff;opacity:.95;animation:float 8s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:.9rem;transition:background .2s,color .2s}
+.btn.pri{background:#fff;color:var(--night)}
+.btn.pri:hover{background:#dcd8ff}
+.btn.ln{color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn.ln:hover{background:rgba(255,255,255,.08)}
+.stats{border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:34px 0}
+.stats b{display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.01em}
+.stats span{font-size:.85rem;color:var(--muted)}
+
+/* sections */
+section{padding:96px 0}
+.alt{background:var(--alt)}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:44px}
+.head h2{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.head h2:before{content:"";display:block;width:32px;height:3px;border-radius:2px;background:var(--primary);margin-bottom:16px}
+.head p{color:var(--muted)}
+.link{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.85rem;color:var(--primary)}
+.link:hover{gap:10px}
+.link{transition:gap .2s}
+
+/* eixos */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.eixo{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:30px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s}
+.eixo:hover{border-color:#cfcaf8;transform:translateY(-3px)}
+.eixo .ico{width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--primary);margin-bottom:8px}
+.eixo h3{font-size:1.15rem;font-weight:700}
+.eixo p{color:var(--muted);font-size:.95rem;flex:1}
+
+/* sobre */
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:64px}
+.about .lead{font-size:1.35rem;font-weight:600;line-height:1.45;letter-spacing:-.01em}
+.about .lead em{font-style:normal;color:var(--primary)}
+.about p+p{margin-top:14px}
+.about .txt{color:var(--muted)}
+.facts{display:grid;gap:0;border-top:1px solid var(--line)}
+.fact{padding:18px 0;border-bottom:1px solid var(--line)}
+.fact small{display:block;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.fact span{font-weight:600}
+
+/* notícias & realizações */
+.item{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:8px}
+.alt .item{background:#fff}
+.tag{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);background:var(--soft);padding:4px 10px;border-radius:999px;margin-bottom:6px}
+.tag.ok{color:#0b7a5c;background:#e3f7f0}
+.item h3{font-size:1.08rem;line-height:1.35;font-weight:700}
+.item p{color:var(--muted);font-size:.93rem;flex:1}
+.item .link{margin-top:8px;align-self:flex-start}
+
+/* equipe */
+.gestor{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;padding:20px 24px;border-radius:14px;background:var(--soft);margin-bottom:32px;font-size:.92rem}
+.gestor strong{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--primary);margin-right:6px}
+.gestor span{color:var(--ink)}
+.gestor em{font-style:normal;color:var(--muted);font-size:.82rem}
+.bar{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:8px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{padding:7px 14px;border-radius:999px;font-size:.85rem;font-weight:600;color:var(--muted);border:1px solid var(--line);background:var(--bg)}
+.tab:hover{color:var(--ink)}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab .n{opacity:.6;margin-left:5px;font-size:.78rem}
+.search{flex:0 1 260px}
+.search input{width:100%;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font:inherit;font-size:.88rem;background:var(--bg);color:var(--ink)}
+.dept{margin-top:40px}
+.dept h3{font-size:1.1rem;font-weight:700;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.dept h3 small{font-size:.8rem;font-weight:500;color:var(--dim)}
+.dept>p{color:var(--muted);font-size:.9rem;margin:4px 0 14px}
+.people{display:grid;grid-template-columns:repeat(3,1fr);column-gap:28px;border-top:1px solid var(--line)}
+.p{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.p b{display:block;font-weight:600;font-size:.93rem;line-height:1.35}
+.p small{color:var(--muted);font-size:.8rem}
+.p .g{color:var(--primary);font-weight:700}
+.p .lk{display:flex;gap:8px;align-items:flex-start;flex-shrink:0;padding-top:2px}
+.p .lk a{font-size:.72rem;font-weight:700;color:var(--dim)}
+.p .lk a:hover{color:var(--primary)}
+.empty{padding:30px 0;color:var(--dim)}
+
+/* publicações */
+.pubs{list-style:none;border-top:1px solid var(--line)}
+.pub{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.pub .y{color:var(--primary);font-weight:700;font-size:.9rem}
+.pub h4{font-size:.98rem;font-weight:600;line-height:1.4}
+.pub div>small{display:block;color:var(--muted);font-size:.84rem;margin-top:2px}
+.pub a{font-size:.8rem;font-weight:700;color:var(--primary)}
+.more{display:block;margin:24px auto 0;padding:10px 20px;border:1px solid var(--line);border-radius:999px;font-size:.88rem;font-weight:600;background:var(--bg)}
+.more:hover{border-color:var(--primary);color:var(--primary)}
+
+/* projetos */
+.proj{list-style:none;border-top:1px solid var(--line)}
+.proj li{display:grid;grid-template-columns:1fr 280px;gap:30px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.proj h4{font-size:.96rem;font-weight:600;line-height:1.4}
+.proj small{color:var(--muted);font-size:.82rem}
+.track{position:relative;height:6px;border-radius:3px;background:var(--line)}
+.track i{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--primary)}
+.track em{position:absolute;top:12px;font-style:normal;font-size:.75rem;color:var(--muted);white-space:nowrap}
+.scale{display:flex;justify-content:space-between;font-size:.72rem;color:var(--dim);margin:0 0 8px auto;width:280px}
+
+/* eventos */
+.event{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.event figure img{border-radius:16px}
+.event figcaption{font-size:.82rem;color:var(--muted);margin-top:10px}
+.sess{list-style:none}
+.sess li{padding:14px 0;border-bottom:1px solid var(--line)}
+.sess li:first-child{padding-top:0}
+.sess small{color:var(--primary);font-weight:700;font-size:.78rem}
+.sess h4{font-size:.95rem;font-weight:600;line-height:1.4;margin-top:2px}
+
+/* apoio */
+.sponsors{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 36px;align-items:center}
+.sponsors span{font-weight:800;font-size:1.3rem;letter-spacing:.04em;color:#a2a4bf}
+
+/* contato + footer */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.contact h2{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.contact .sub{color:var(--muted);margin-top:12px}
+.clist{display:grid;gap:0;border-top:1px solid var(--line)}
+.citem{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.citem small{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:600}
+.citem span{font-weight:600}
+.copy{font-size:.78rem;font-weight:700;color:var(--primary)}
+footer{background:var(--night);color:#b9bad6;padding:44px 0;font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer .brand{color:#fff}
+footer .brand svg{color:#fff}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(11,13,44,.45)}
+.modal.show{display:flex}
+.mbox{position:relative;width:min(640px,100%);max-height:86vh;overflow:auto;background:#fff;border-radius:18px;padding:36px;box-shadow:0 30px 80px -20px rgba(11,13,44,.4)}
+.mbox .x{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;font-size:1.3rem;color:var(--muted)}
+.mbox .x:hover{background:var(--alt)}
+.mbox h3{font-size:1.5rem;line-height:1.2;margin:6px 0 12px;font-weight:800}
+.mbox p{color:var(--muted);margin-bottom:12px}
+.mbox h4{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--primary);margin:20px 0 8px}
+.mbox ul{padding-left:18px;color:var(--muted)}
+.mbox li{margin:4px 0}
+
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+@media (max-width:960px){
+  .menu{position:fixed;top:66px;left:0;right:0;flex-direction:column;background:#fff;padding:12px 24px 22px;border-bottom:1px solid var(--line);display:none}
+  body.open .menu{display:flex}
+  .menu a{padding:12px}
+  .burger{display:flex}
+  .hero .wrap,.head,.about,.event,.contact{grid-template-columns:1fr}
+  .hero svg.sym{width:160px;justify-self:start;order:-1}
+  .hero .wrap{padding:64px 0 72px;gap:28px}
+  .grid3{grid-template-columns:1fr}
+  .stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .people{grid-template-columns:repeat(2,1fr)}
+  .proj li{grid-template-columns:1fr;gap:10px;padding-bottom:30px}
+  .scale{display:none}
+  .head{gap:12px;margin-bottom:32px}
+}
+@media (max-width:600px){
+  section{padding:68px 0}
+  .people{grid-template-columns:1fr}
+  .pub{grid-template-columns:1fr;gap:4px}
+  .mbox{padding:28px 22px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="qsym" viewBox="10 16 223 227"><path fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M111 21 119 21 126 22 131 24 135 26 141 31 145 36 147 40 149 47 149 55 148 61 144 67 138 72 132 75 124 77 116 77 112 76 106 74 100 71 97 68 92 63 90 63 87 62 84 63 79 65 71 75 65 79 59 82 58 84 58 89 59 94 62 100 64 107 65 111 64 118 62 124 60 128 59 130 55 133 49 136 45 137 42 137 36 136 30 133 24 128 20 123 17 116 16 112 15 106 15 100 17 96 20 90 23 86 29 82 31 79 32 76 32 70 30 64 30 59 30 55 32 48 36 42 39 39 43 36 47 34 53 33 59 33 66 35 73 39 77 40 81 40 86 37 89 35 95 29 100 25 107 22 111 21ZM174 61 179 61 185 61 191 63 196 66 201 70 205 75 208 81 210 87 211 96 210 103 209 107 207 111 204 115 200 118 196 120 188 122 181 122 172 121 167 119 163 116 159 113 155 108 153 104 151 97 151 86 153 79 155 75 158 70 163 66 168 63 174 61ZM194 133 199 132 205 133 211 135 217 139 221 143 224 148 226 153 227 157 228 161 227 166 226 170 224 174 221 178 214 184 213 186 212 189 212 193 213 197 214 200 215 207 214 213 212 218 210 222 205 226 200 229 194 231 189 232 183 231 178 229 175 227 172 225 169 220 167 215 166 210 167 205 168 202 170 198 172 195 177 190 185 185 186 183 186 180 185 174 182 170 179 165 178 157 178 154 180 146 182 142 187 136 190 135 194 133ZM59 142 63 142 68 142 74 144 78 147 81 149 85 153 87 156 89 160 92 166 92 173 91 180 90 182 91 184 93 187 96 190 99 191 102 191 106 190 111 188 116 186 122 185 127 185 133 186 139 188 143 190 148 193 152 197 156 204 156 207 157 216 155 221 152 227 145 233 138 236 133 238 126 238 118 237 112 235 108 233 104 230 99 224 97 220 93 208 91 203 89 200 87 198 84 198 81 198 77 199 71 201 67 202 57 202 51 200 47 198 43 195 39 191 36 187 34 183 32 174 32 169 34 161 36 157 38 153 45 147 49 145 54 143 59 142Z"/></symbol>
+</defs></svg>
+
+<header>
+  <div class="wrap">
+    <a href="#inicio" class="brand" aria-label="Instituto QUANTA — início"><svg><use href="#qsym"/></svg>QUANTA<small>UFPE</small></a>
+    <nav aria-label="Principal">
+      <ul class="menu" id="menu">
+        <li><a href="#pesquisa">Pesquisa</a></li>
+        <li><a href="#sobre">Instituto</a></li>
+        <li><a href="#noticias">Notícias</a></li>
+        <li><a href="#equipe">Equipe</a></li>
+        <li><a href="#publicacoes">Publicações</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><i></i></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio" style="padding:0">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Universidade Federal de Pernambuco</span>
+      <h1>Instituto <b>QUANTA</b></h1>
+      <p>Centro de Pesquisa e Inovação em Tecnologias Quânticas. Computação, comunicação e sensoriamento quântico de ponta, aproximando pesquisadores, indústria e pessoas.</p>
+      <div class="btns">
+        <a class="btn pri" href="#pesquisa">Nossas pesquisas</a>
+        <a class="btn ln" href="#sobre">Conheça o Instituto</a>
+      </div>
+    </div>
+    <svg class="sym" aria-hidden="true"><use href="#qsym"/></svg>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap">
+    <div><b>1.000 m²</b><span>de área no Recife</span></div>
+    <div><b>R$ 15 mi</b><span>de investimento na nova sede</span></div>
+    <div><b>Prêmio Finep</b><span>de Inovação 2025 · Nordeste</span></div>
+    <div><b>4 áreas</b><span>Física, Eletrônica, Computação e Produção</span></div>
+  </div>
+</div>
+
+<section id="pesquisa">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Eixos temáticos</h2>
+      <p>Um instituto multidisciplinar, com pesquisadores de diversas formações, organizado em três vertentes de pesquisa.</p>
+    </div>
+    <div class="grid3">
+      <button class="eixo rv" data-modal="comp">
+        <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3"/><path d="M12 12l5-5"/></svg></span>
+        <h3>Computação Quântica</h3>
+        <p>Algoritmos, qubits e arquiteturas de processamento de próxima geração.</p>
+        <span class="link">Saiba mais →</span>
+      </button>
+      <button class="eixo rv" data-modal="comu">
+        <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="4" cy="12" r="2.5"/><circle cx="20" cy="12" r="2.5"/><path d="M6.5 12c1.5-3 3-3 4 0s2.5 3 4 0 2-2 3 0"/></svg></span>
+        <h3>Comunicação Quântica</h3>
+        <p>Distribuição de chaves, redes seguras e protocolos quânticos.</p>
+        <span class="link">Saiba mais →</span>
+      </button>
+      <button class="eixo rv" data-modal="sens">
+        <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span>
+        <h3>Sensoriamento Quântico</h3>
+        <p>Sensores ultra-precisos para metrologia e detecção avançada.</p>
+        <span class="link">Saiba mais →</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="sobre" class="alt">
+  <div class="wrap about">
+    <div class="rv">
+      <div class="head" style="grid-template-columns:1fr;margin-bottom:24px"><h2>O que é o QUANTA?</h2></div>
+      <p class="lead">Uma rede sediada em uma área de <em>1.000 m²</em> no Recife, dedicada à pesquisa e ao desenvolvimento de tecnologias quânticas.</p>
+      <div class="txt" style="margin-top:18px">
+        <p>O Instituto atua em tecnologias de interesse para a defesa nacional, o ensino de engenharia, áreas científicas da computação e o desenvolvimento do processamento quântico de ponta. Reúne pesquisadores da Física, da Engenharia Eletrônica, da Engenharia de Produção e do Centro de Informática da UFPE, em colaboração com a UFRPE.</p>
+        <p>Nosso compromisso é desenvolver e popularizar tecnologias modernas, integrando ciência e inovação para a sociedade.</p>
+      </div>
+    </div>
+    <div class="facts rv">
+      <div class="fact"><small>Coordenação</small><span>Prof. Daniel Felinto · Departamento de Física</span></div>
+      <div class="fact"><small>Nova sede</small><span>Antigo prédio da Sudene, Cidade Universitária</span></div>
+      <div class="fact"><small>Destaque</small><span>Computação fotônica e comunicação quântica</span></div>
+      <div class="fact"><small>Parceiros</small><span>UFPE, UFRPE, Finep, CNPq, FACEPE e RNP</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="noticias">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Notícias e realizações</h2>
+      <p>Referência nacional em inovação, com destaque para a computação fotônica e a comunicação quântica.</p>
+    </div>
+    <div class="grid3">
+      <article class="item rv"><span class="tag">Prêmio · 2025</span><h3>QUANTA vence o Prêmio Finep de Inovação 2025 no Nordeste</h3><p>Projeto vencedor na categoria “Infraestrutura de P&amp;D em ICT”.</p><button class="link" data-modal="finep">Saiba mais →</button></article>
+      <article class="item rv"><span class="tag">RNP</span><h3>O feito quântico que conecta Recife</h3><p>A RNP destaca a comunicação quântica que interliga pontos da UFPE.</p><button class="link" data-modal="rnp">Saiba mais →</button></article>
+      <article class="item rv"><span class="tag">Nova sede</span><h3>Antigo prédio da Sudene será a casa do QUANTA</h3><p>Com R$ 15 milhões de investimento, a UFPE vai desenvolver um computador quântico a partir de 2026.</p><button class="link" data-modal="sudene">Saiba mais →</button></article>
+      <article class="item rv"><span class="tag ok">Em andamento</span><h3>Rede Quântica Recife (RQR)</h3><p>Comunicação quântica entre diferentes pontos da universidade e base para uma rede experimental na Região Metropolitana.</p></article>
+      <article class="item rv"><span class="tag ok">Em andamento</span><h3>Computador Quântico Fotônico</h3><p>Interconexão entre pontos da universidade para experimentos fotônicos e novas aplicações de processamento quântico.</p></article>
+      <article class="item rv"><span class="tag">2026</span><h3>Minicurso de Comunicação Quântica</h3><p>13 semanas de introdução e fundamentos, combinando Física, Engenharia e Computação.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="equipe" class="alt">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Equipe</h2>
+      <p>Mais de vinte professores e quase uma centena de alunos e pesquisadores do CCEN, do CTG e do CIn da UFPE, em colaboração com a UFRPE.</p>
+    </div>
+    <div class="gestor rv" id="gestor"></div>
+    <div class="bar rv">
+      <div class="tabs" id="deptTabs"></div>
+      <label class="search"><input id="teamq" type="search" placeholder="Buscar pessoa ou área" aria-label="Buscar na equipe"></label>
+    </div>
+    <div id="team"></div>
+  </div>
+</section>
+
+<section id="publicacoes">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Publicações</h2>
+      <p>Artigos, trabalhos em congressos e dissertações em tecnologias quânticas.</p>
+    </div>
+    <div class="bar rv">
+      <div class="tabs" id="pubTabs"></div>
+      <label class="search"><input id="pubq" type="search" placeholder="Buscar publicação" aria-label="Buscar publicações"></label>
+    </div>
+    <ul class="pubs" id="pubs"></ul>
+    <button class="more" id="moreBtn">Mostrar mais</button>
+  </div>
+</section>
+
+<section id="projetos" class="alt">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Projetos em andamento</h2>
+      <p>Projetos aprovados com financiamento do CNPq.</p>
+    </div>
+    <div class="scale"><span>2022</span><span>2029</span></div>
+    <ul class="proj rv" id="proj"></ul>
+  </div>
+</section>
+
+<section id="eventos">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Sessões especiais</h2>
+      <p>Sessões sobre métodos quânticos organizadas em congressos nacionais e internacionais.</p>
+    </div>
+    <div class="event">
+      <figure class="rv"><img src="img/sbpo2025.webp" alt="Equipe na sessão especial de Métodos Quânticos no 57º SBPO, em Gramado"><figcaption>57º SBPO · Gramado (RS) · outubro de 2025</figcaption></figure>
+      <ul class="sess rv" id="sess"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="apoio" class="alt" style="padding:56px 0">
+  <div class="wrap sponsors" aria-label="Apoio e fomento">
+    <span>UFPE</span><span>UFRPE</span><span>Finep</span><span>CNPq</span><span>FACEPE</span><span>RNP</span>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap contact">
+    <div class="rv">
+      <h2>Fale com o QUANTA</h2>
+      <p class="sub">Parcerias, visitas e oportunidades para pesquisadores, estudantes e empresas.</p>
+    </div>
+    <div class="clist rv">
+      <div class="citem"><div><small>E-mail</small><span>contato@quanta.ufpe.br</span></div><button class="copy" data-copy="contato@quanta.ufpe.br">Copiar</button></div>
+      <div class="citem"><div><small>Telefone / WhatsApp</small><span>+55 (81) 2126 7112</span></div><button class="copy" data-copy="+55 81 2126 7112">Copiar</button></div>
+      <div class="citem"><div><small>Endereço</small><span>Av. Arquitetura, s/n — Cidade Universitária, Recife, PE</span></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="#inicio" class="brand"><svg><use href="#qsym"/></svg>QUANTA</a>
+    <span>Centro de Pesquisa e Inovação em Tecnologias Quânticas · UFPE · © Todos os direitos reservados.</span>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mbox"><button class="x" id="mClose" aria-label="Fechar">×</button><div id="mBody"></div></div>
+</div>
+
+<script>
+const DEPTS=[
+ {k:"fis",t:"Física",c:"CCEN · UFPE",d:"Óptica e informação quântica, memórias atômicas e fontes de fótons. Lidera a Rede Quântica Recife e a construção do computador quântico fotônico."},
+ {k:"des",t:"Eletrônica e Sistemas",c:"CTG · UFPE",d:"Comunicações quânticas, redes ópticas e distribuição de chaves quânticas (QKD) sobre a infraestrutura de fibras do Recife."},
+ {k:"cin",t:"Computação",c:"Centro de Informática · UFPE",d:"Algoritmos e software quânticos, aprendizado de máquina quântico, criptografia pós-quântica e controle de experimentos com FPGAs."},
+ {k:"dep",t:"Engenharia de Produção",c:"CTG · UFPE",d:"Otimização, inferência e aprendizado de máquina quânticos aplicados a risco e confiabilidade."},
+ {k:"ufrpe",t:"Física — UFRPE",c:"Universidade Federal Rural de Pernambuco",d:"Óptica quântica e não linear, memórias quânticas, caminhadas quânticas e comunicação quântica."},
+ {k:"out",t:"Outros membros",c:"UFPE",d:"Membros com atuação em comunicação e computação quânticas."}
+];
+const L=id=>"http://lattes.cnpq.br/"+id, O=id=>"https://orcid.org/"+id;
+const TEAM=[
+ /* Física UFPE */
+ {d:"fis",n:"Daniel Felinto Pires Barbosa",sn:"Daniel Felinto",role:"Professor",g:"Coordenador",a:["Redes Quânticas","Memórias Atômicas","Óptica Quântica"],x:[["Scholar","https://scholar.google.com/citations?user=QAsxNRIAAAAJ"]]},
+ {d:"fis",n:"Nadja Kolb Bernardes",sn:"Nadja Bernardes",role:"Professora",g:"Comitê Gestor",a:["Informação Quântica","Sistemas Quânticos Abertos"]},
+ {d:"fis",n:"Lúcio Hora Acioli",role:"Professor",a:["Óptica Quântica","Rede Quântica Recife"]},
+ {d:"fis",n:"Alexandre A. C. de Almeida",role:"Equipe de pesquisa",a:["Rede Quântica Recife"]},
+ {d:"fis",n:"André C. A. Siqueira",role:"Equipe de pesquisa",a:["Rede Quântica Recife"]},
+ {d:"fis",n:"Larissa A. Bourbon",role:"Equipe de pesquisa",a:["Rede Quântica Recife"]},
+ /* Eletrônica e Sistemas */
+ {d:"des",n:"Joaquim Ferreira Martins Filho",sn:"Joaquim Martins",role:"Professor",g:"Comitê Gestor",a:["Comunicações Quânticas","Sensores Quânticos"],l:L("1322699438617278"),o:O("0000-0002-6972-6913")},
+ {d:"des",n:"Leonardo Didier Coelho",role:"Professor",a:["Comunicações Quânticas"],l:L("0329075888279673"),o:O("0000-0003-2914-3964")},
+ {d:"des",n:"Juliano Bandeira Lima",role:"Professor",a:["Comunicações Quânticas","Computação Quântica"],l:L("2782095059190056"),o:O("0000-0002-1474-1147")},
+ {d:"des",n:"Raul Camelo de Andrade Almeida Júnior",role:"Professor",a:["Comunicações Quânticas"],l:L("5242718140293648"),o:O("0000-0003-2047-7167")},
+ {d:"des",n:"José Rodrigues de Oliveira Neto",role:"Professor",a:["Comunicações Quânticas","Computação Quântica"],l:L("6200149790353238"),o:O("0000-0002-3104-8985")},
+ {d:"des",n:"Nallyson William Santos Oliveira",role:"Doutorando",a:["Comunicações Quânticas"],l:L("3299568738135171"),o:O("0009-0006-9732-8839")},
+ {d:"des",n:"Gabriel Amorim Crisóstomo",role:"Graduando",a:["Comunicações Quânticas"],l:L("1999768075571987"),o:O("0009-0009-1660-1410")},
+ /* Computação */
+ {d:"cin",n:"Adenilton José da Silva",sn:"Adenilton Silva",role:"Professor",g:"Comitê Gestor",a:["Computação Quântica","Software Quântico"]},
+ {d:"cin",n:"Daniel Cunha",role:"Professor",a:["Algoritmos Quânticos","Telecomunicações"]},
+ {d:"cin",n:"Fernando Maciano de Paula Neto",role:"Professor",a:["Algoritmos Quânticos Inteligentes","Aprendizado de Máquina Quântico"]},
+ {d:"cin",n:"Stefan Blawid",role:"Professor",a:["Controle de Memórias Atômicas (FPGA)","Fontes de Fótons"]},
+ {d:"cin",n:"Teresa Bernarda Ludermir",role:"Professora",a:["Redes Neurais","Inteligência Artificial"]},
+ {d:"cin",n:"Leandro L. L. Freitas",role:"Equipe de pesquisa",a:["Rede Quântica Recife"]},
+ /* Engenharia de Produção */
+ {d:"dep",n:"Isis Didier Lins",sn:"Isis Lins",role:"Professora",g:"Comitê Gestor",a:["Computação Quântica","Aprendizagem de Máquina Quântica","Otimização Quântica","Inferência Quântica"],l:L("5632602851077460"),o:O("0000-0002-4090-5109")},
+ {d:"dep",n:"Caio Bezerra Souto Maior",role:"Professor",a:["Computação Quântica","Aprendizagem de Máquina Quântica","Otimização Quântica","Inferência Quântica"],l:L("3781749044433557"),o:O("0000-0002-5141-8701")},
+ {d:"dep",n:"Márcio José das Chagas Moura",role:"Professor",a:["Computação Quântica","Aprendizagem de Máquina Quântica","Otimização Quântica","Inferência Quântica"],l:L("7778828466828647"),o:O("0000-0001-5486-2093")},
+ {d:"dep",n:"July Bias Macêdo",role:"Pesquisadora",a:["Computação Quântica","Aprendizagem de Máquina Quântica","PLN Quântico"],l:L("2540702750653143"),o:O("0000-0002-8409-7852")},
+ {d:"dep",n:"Lavínia Maria Mendes Araújo",role:"Estudante",a:["Otimização Quântica","Aprendizagem de Máquina Quântica","Inferência Quântica"],l:L("0191626366395188"),o:O("0000-0001-9880-0724")},
+ {d:"dep",n:"Gustavo Camargo Rocha Lima",role:"Estudante",a:["Otimização Quântica"],l:L("1644658629388150"),o:O("0000-0002-5843-742X")},
+ {d:"dep",n:"Vitória Milena Alves Bezerra",role:"Estudante",a:["Otimização Quântica"],l:L("1251875855275403"),o:O("0009-0002-0842-5444")},
+ {d:"dep",n:"Arthur Dantas Benevides Costa",role:"Estudante",a:["Aprendizagem de Máquina Quântica"],l:L("3885905170212007"),o:O("0009-0006-0459-6368")},
+ /* UFRPE */
+ {d:"ufrpe",n:"José Ferraz de Moura Nunes Filho",role:"Professor",a:["Informação Quântica","Óptica Quântica","Óptica não Linear"],l:L("6588189278676621"),o:O("0000-0001-6307-411X")},
+ {d:"ufrpe",n:"Natalia Rodrigues de Melo",role:"Professora",a:["Memórias Quânticas","Óptica não Linear"],l:L("6013209589640898")},
+ {d:"ufrpe",n:"Ammis Sánchez Alvarez",role:"Pesquisadora",a:["Óptica Quântica","Óptica não Linear"],l:L("7315798994342784"),o:O("0000-0002-9399-5224")},
+ {d:"ufrpe",n:"Wagner de Oliveira Albuquerque",role:"Doutorando",a:["Comunicação Quântica","Óptica não Linear"],l:L("9941863744577525")},
+ {d:"ufrpe",n:"Luana Maria Carvalho da Silva Hildever",role:"Doutoranda",a:["Caminhadas Quânticas","Algoritmos Quânticos"],l:L("7451658211216704")},
+ {d:"ufrpe",n:"Paulo Rafael Martins da Silva",role:"Mestrando",a:["Comunicação Quântica – Variáveis Discretas"]},
+ {d:"ufrpe",n:"André Luís Rangel de Farias Filho",role:"Mestrando",a:["Comunicação Quântica – Variáveis Contínuas"],l:L("9958681130405166")},
+ {d:"ufrpe",n:"Gessiane Cipriano Galdino da Silva",role:"Mestranda",a:["Óptica não Linear"],l:L("8961095807499407"),o:O("0009-0007-6914-5311")},
+ {d:"ufrpe",n:"Lucas Jordão Batista Marreira",role:"Mestrando",a:["Comunicação Quântica"],l:L("3586780578717314")},
+ {d:"ufrpe",n:"Ruan Rafael Feitoza de Lima",role:"Graduando",a:["Comunicação Quântica – Variáveis Contínuas"],l:L("6945884273620228")},
+ {d:"ufrpe",n:"Rebeca Vitória Tenorio da Costa",role:"Graduanda",a:["Caminhadas Quânticas","Algoritmos Quânticos"],l:L("8188503438162287")},
+ /* Outros */
+ {d:"out",n:"Daniel de Filgueiras Gomes",role:"Professor",a:["Computação Quântica"],l:L("0658739520866452")},
+ {d:"out",n:"Pedro Lucas de Souza Leão",role:"Mestrando",a:["Comunicações Quânticas"],l:L("5144053692955620"),o:O("0009-0004-2801-8015")},
+ {d:"out",n:"Matheus José Araújo Oliveira",role:"Mestrando",a:["Computação Quântica"],l:L("0163555439303874"),o:O("0009-0006-1538-4942")},
+ {d:"out",n:"Victhor Foster Fernandes da Silva",role:"Graduando",a:["Comunicações Quânticas"],l:L("6567208731453931")},
+ {d:"out",n:"João Pedro Alves de Oliveira",role:"Graduando",a:["Comunicações Quânticas"],l:L("6250315396551858")}
+];
+const PUBS=[
+ {k:"per",y:2025,t:"Quantum-based optimization methods for the linear redundancy allocation problem: A comparative analysis",au:"Lins, I. D.; Araújo, L. M. M.; Maior, C. B. S. et al.",v:"Reliability Engineering & System Safety, v. 262, 111153",d:"https://doi.org/10.1016/j.ress.2025.111153"},
+ {k:"per",y:2024,t:"Quantum machine learning for drowsiness detection with EEG signals",au:"Lins, I. D.; Araújo, L. M. M.; Maior, C. B. S. et al.",v:"Process Safety and Environmental Protection, v. 186, p. 1197–1213",d:"https://doi.org/10.1016/j.psep.2024.04.032"},
+ {k:"per",y:2023,t:"Prognostics and health management of rotating machinery via quantum machine learning",au:"Maior, C. B. S.; Araújo, L. M. M.; Lins, I. D. et al.",v:"IEEE Access, v. 11, p. 25132–25151",d:"https://doi.org/10.1109/ACCESS.2023.3255417"},
+ {k:"conf",y:2025,t:"Evaluating Quantum Algorithms: Closing the Gap between Theory and Practice",au:"Silva, G. S. M.; Araújo, L. M. M.; Lins, I. D.; Droguett, E. L.",v:"ESREL & SRA-E 2025 · Stavanger"},
+ {k:"conf",y:2025,t:"Incorporating Continuous Distributions in Quantum Bayesian Networks for Reliability Assessment",au:"Araújo, L. M. M.; Silva, G. S. M.; Droguett, E. L.; Lins, I. D.; Moura, M. J. C.",v:"ESREL & SRA-E 2025 · Stavanger"},
+ {k:"conf",y:2025,t:"Integrating Quantum Computing and Machine Learning for Abnormal Events Detection in Offshore Oil and Gas Operations",au:"Costa, A. D. B.; Araújo, L. M. M.; Lins, I. D.; Maior, C. B. S.; Moura, M. J. C.",v:"ESREL & SRA-E 2025 · Stavanger"},
+ {k:"conf",y:2024,t:"Otimização da confiabilidade de sistemas a partir de algoritmos quânticos considerando o problema da alocação de redundâncias",au:"Bezerra, V. M. A.; Araújo, L. M. M.; Lins, I. D.; Maior, C. B. S.; Moura, M. J. C.",v:"21º Rio Oil & Gas · Rio de Janeiro"},
+ {k:"conf",y:2024,t:"Diagnóstico de eventos raros indesejáveis em poços de petróleo através de método de aprendizagem de máquina quântica",au:"Costa, A. D. B.; Araújo, L. M. M.; Lins, I. D.; Maior, C. B. S.; Moura, M. J. C.",v:"21º Rio Oil & Gas · Rio de Janeiro"},
+ {k:"conf",y:2022,t:"A Review of Quantum(-Inspired) Optimization Methods for System Reliability Problems",au:"Araújo, L. M. M.; Lins, I. D.; Figueroa, D. A.; Maior, C. B. S.; Moura, M. J. C.; Droguett, E. L.",v:"PSAM 16 · Honolulu"},
+ {k:"res",y:2025,t:"Reliability inference via quantum Bayesian networks with exponential distribution modeling",au:"Araújo, L. M. M.; Lins, I. D.; Droguett, E. L.; Moura, M. J. C.",v:"LVII SBPO · Gramado"},
+ {k:"res",y:2025,t:"Otimização quântica para o problema de alocação de redundâncias em sistemas de completação inteligente",au:"Bezerra, V. M. A.; Araújo, L. M. M.; Lins, I. D.; Maior, C. B. S.; Moura, M. J. C.",v:"LVII SBPO · Gramado"},
+ {k:"res",y:2025,t:"Otimização da rede de distribuição de hidrogênio verde no Nordeste brasileiro utilizando algoritmo quântico",au:"Bezerra, V. M. A.; Lins, I. D.; Araújo, L. M. M.",v:"LVII SBPO · Gramado"},
+ {k:"res",y:2025,t:"Aprendizagem de Máquina Quântica Aplicada à Confiabilidade Humana: Codificações de Sinais de EEG para Detecção de Sonolência",au:"Costa, A. D. B.; Araújo, L. M. M.; Maior, C. B. S.",v:"LVII SBPO · Gramado"},
+ {k:"res",y:2025,t:"Diagnóstico de falhas em rolamentos com aprendizado de máquina quântico: estudo de caso experimental em bancada de testes",au:"Costa, A. D. B.; Araújo, L. M. M.; Maior, C. B. S.; Lins, I. D.; Moura, M. J. C.",v:"LVII SBPO · Gramado"},
+ {k:"res",y:2024,t:"Quantum Approaches for Reliability Estimation: A Systematic Literature Review",au:"Araújo, L. M. M.; Raupp, L. S.; Lins, I. D.; Moura, M. J. C.",v:"ESREL 2024 · Cracóvia"},
+ {k:"res",y:2024,t:"Quantum Machine Learning for Failure Diagnosis: Analysis of Different Quantum Encoding Methods",au:"Costa, A. D. B.; Araújo, L. M. M.; Maior, C. B. S.; Lins, I. D.; Moura, M. J. C.",v:"ESREL 2024 · Cracóvia"},
+ {k:"res",y:2024,t:"Quantum Natural Language Processing to Human Factor Identification in Accident Reports",au:"Macêdo, J. B.; Ramos, P. M. S.; Araújo, L. M. M.; Lins, I. D.; Moura, M. J. C.",v:"ESREL 2024"},
+ {k:"res",y:2024,t:"Quantum Noise Assessment in Quantum Machine Learning Models for Equipment Failure Modes Diagnosis",au:"Araújo, L. M. M.; Lins, I. D.; Maior, C. B. S.; Moura, M. J. C.; Droguett, E. L.; Araujo, R. C. S.; Ferreira-Martins, A. J.",v:"ESREL 2024 · Cracóvia"},
+ {k:"res",y:2024,t:"Exploring Initialization Strategies for Quantum Optimization Algorithms to Solve Redundancy Allocation Problem",au:"Bezerra, V. M. A.; Araújo, L. M. M.; Lins, I. D.; Maior, C. B. S.; Moura, M. J. C.",v:"ESREL 2024 · Cracóvia"},
+ {k:"res",y:2024,t:"Otimização quântica aplicada à alocação de redundâncias em sistemas da indústria de Óleo e Gás",au:"Bezerra, V. M. A.; Araújo, L. M. M.; Lins, I. D.; Maior, C. B. S.; Moura, M. J. C.",v:"LVI SBPO · Fortaleza"},
+ {k:"res",y:2024,t:"Análise de métodos de codificação em redes neurais quânticas para diagnóstico de falha em rolamentos",au:"Costa, A. D. B.; Araújo, L. M. M.; Maior, C. B. S.; Lins, I. D.; Moura, M. J. C.",v:"LVI SBPO · Fortaleza"},
+ {k:"res",y:2023,t:"Quantum Optimization for Redundancy Allocation Problem Considering Various Subsystems",au:"Lins, I. D.; Araújo, L. M. M.; Maior, C. B. S.; Moura, M. J. C.; Bezerra, P.; Teixeira, E.; Droguett, E. L.",v:"ESREL 2023 · Southampton"},
+ {k:"res",y:2023,t:"Rotating Machinery Health State Diagnosis through Quantum Machine Learning",au:"Araújo, L. M. M.; Lins, I. D.; Maior, C. B. S.; Moura, M. J. C.; Droguett, E. L.",v:"ESREL 2023 · Southampton"},
+ {k:"res",y:2023,t:"Quantum Machine Learning for Drowsiness Detection with EEG Signals",au:"Araújo, L. M. M.; Ramos, P. M. S.; Lins, I. D.; Maior, C. B. S.; Araujo, R. C. S.; Silva, A. A. C. B.; Droguett, E. L.",v:"ESREL 2023 · Southampton"},
+ {k:"res",y:2022,t:"A Quantum Optimization Modeling for Redundancy Allocation Problems",au:"Araújo, L. M. M.; Lins, I. D.; Maior, C. B. S.; Moura, M. J. C.; Figueroa, D. A.; Droguett, E. L.",v:"ESREL 2022 · Dublin"},
+ {k:"dis",y:2023,t:"Prognostics and health management via quantum machine learning in the oil & gas industry",au:"Araújo, Lavínia Maria Mendes · Orientação: Profa. Isis Didier Lins",v:"Dissertação de Mestrado em Engenharia de Produção — UFPE",d:"https://repositorio.ufpe.br/handle/123456789/49472"},
+ {k:"dis",y:2023,t:"Use of Quantum Algorithms for Classification of Rolling Bearing Damage",au:"Figueroa, Diego Andrés Aichelle · Orientação: Prof. Márcio José das Chagas Moura",v:"Dissertação de Mestrado em Engenharia de Produção — UFPE",d:"https://repositorio.ufpe.br/handle/123456789/54969"}
+];
+const KINDS={all:"Todas",per:"Periódicos",conf:"Artigos em congressos",res:"Resumos",dis:"Dissertações"};
+const PROJ=[
+ {t:"Development of novel Bayesian inference-based approaches to estimate systems' reliability through quantum computing methods",c:"Márcio José das Chagas Moura",id:"CNPq 305198/2025-4",s:2025,e:2029},
+ {t:"Modelos de aprendizado (máquina, profundo e quantum) para monitoramento da saúde de ativos e confiabilidade humana",c:"Caio Bezerra Souto Maior",id:"CNPq 402761/2023-5",s:2023,e:2026},
+ {t:"Quantum-based machine learning applications on prognostic and health management for risk and reliability engineering",c:"Caio Bezerra Souto Maior",id:"CNPq 201271/2024-9",s:2023,e:2025},
+ {t:"Quantum approaches to assess risk and reliability in production systems",c:"Isis Didier Lins",id:"CNPq 310892/2022-8",s:2023,e:2026},
+ {t:"Exploring quantum technologies for safety, risk and reliability engineering",c:"Isis Didier Lins",id:"CNPq 409701/2022-0",s:2022,e:2026}
+];
+const SESS=[
+ {w:"SBPO 2025 · Gramado, RS",t:"Sessão Especial em Métodos Quânticos e suas Aplicações em Pesquisa Operacional",o:"Isis Didier Lins, Márcio José das Chagas Moura, Caio Bezerra Souto Maior"},
+ {w:"ESREL & SRA-E 2025 · Stavanger, Noruega",t:"Special Session on Quantum Methods in Risk and Reliability",o:"Isis Didier Lins, Márcio José das Chagas Moura, Enrique López Droguett"},
+ {w:"SBPO 2024 · Fortaleza, CE",t:"Sessão Especial em Métodos Quânticos e suas Aplicações em Pesquisa Operacional",o:"Isis Didier Lins, Márcio José das Chagas Moura, Caio Bezerra Souto Maior"},
+ {w:"ESREL 2024 · Cracóvia, Polônia",t:"Special Session on Quantum-based Optimization and Inference for Risk and Reliability Applications",o:"Enrique López Droguett, Márcio José das Chagas Moura, Isis Didier Lins"},
+ {w:"ESREL 2024 · Cracóvia, Polônia",t:"Special Session on Quantum Machine Learning for Risk and Reliability Application",o:"Enrique López Droguett, Márcio José das Chagas Moura, Isis Didier Lins"}
+];
+const MODALS={
+ comp:{k:"Eixo temático 01",t:"Computação Quântica",p:["Algoritmos, qubits e arquiteturas de processamento de próxima geração. O QUANTA investe no desenvolvimento do processamento quântico de ponta, com destaque para a computação fotônica, e na aplicação de algoritmos quânticos a problemas reais de engenharia e da indústria."],h:"Linhas de pesquisa",l:["Aprendizagem de máquina quântica para diagnóstico e prognóstico de falhas","Otimização quântica (ex.: alocação de redundâncias em sistemas)","Inferência quântica e redes bayesianas quânticas para confiabilidade","Processamento de linguagem natural quântico","Computador quântico fotônico entre pontos da universidade"]},
+ comu:{k:"Eixo temático 02",t:"Comunicação Quântica",p:["Distribuição de chaves, redes seguras e protocolos quânticos. A Rede Quântica Recife (RQR) estabelece comunicação quântica entre diferentes pontos da UFPE, interligando laboratórios e criando as bases para uma rede experimental na Região Metropolitana do Recife."],h:"Frentes de atuação",l:["Distribuição quântica de chaves (QKD)","Infraestrutura da Rede Quântica Recife (RQR)","Protocolos e redes quânticas seguras","Formação: minicurso de 13 semanas em comunicação quântica (2026)"]},
+ sens:{k:"Eixo temático 03",t:"Sensoriamento Quântico",p:["Sensores ultra-precisos para metrologia e detecção avançada. Explorando propriedades quânticas da matéria e da luz, o sensoriamento quântico permite medir grandezas físicas com precisão além dos limites clássicos, com aplicações em defesa, saúde, energia e indústria."],h:"Aplicações de interesse",l:["Metrologia de alta precisão","Detecção avançada para defesa nacional","Monitoramento industrial e de ativos"]},
+ finep:{k:"Prêmio · 2025",t:"Prêmio Finep de Inovação 2025",p:["O QUANTA foi projeto vencedor do Prêmio Finep de Inovação 2025 da Região Nordeste, na categoria “Infraestrutura de P&D em ICT”.","O reconhecimento consolida o Instituto como referência nacional em inovação e desenvolvimento de tecnologias de ponta."]},
+ rnp:{k:"RNP · Rede Nacional de Ensino e Pesquisa",t:"Quando a ficção científica vira realidade: o feito quântico que conecta Recife",p:["A RNP destacou a experiência de comunicação quântica conduzida no Recife, que interliga laboratórios da UFPE e dá os primeiros passos para uma rede quântica experimental na Região Metropolitana."]},
+ sudene:{k:"Movimento Econômico",t:"Antigo prédio da Sudene será a nova casa do Instituto QUANTA",p:["O antigo prédio da Sudene, na Cidade Universitária, será a nova sede do Instituto QUANTA.","Com R$ 15 milhões de investimento, a UFPE vai desenvolver um computador quântico a partir de 2026."]},
+ video:{k:"Vídeo",t:"Conheça o QUANTA",p:["O vídeo de apresentação do Instituto será exibido aqui. Para receber o material ou agendar uma visita, fale com a equipe pelo e-mail contato@quanta.ufpe.br."]}
+};
+
+
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+
+/* equipe */
+const teamEl=document.getElementById('team'),deptTabs=document.getElementById('deptTabs'),teamQ=document.getElementById('teamq');
+const deptName=k=>DEPTS.find(d=>d.k===k).t;
+document.getElementById('gestor').innerHTML='<strong>Comitê Gestor</strong>'+TEAM.filter(p=>p.g).sort((a,b)=>(b.g==='Coordenador')-(a.g==='Coordenador')).map(p=>`<span>${p.sn||p.n} <em>· ${p.g==='Coordenador'?'coordenador, ':''}${deptName(p.d)}</em></span>`).join('');
+let dept='all';
+deptTabs.innerHTML=[{k:'all',t:'Todos'},...DEPTS].map(d=>`<button class="tab${d.k==='all'?' on':''}" data-k="${d.k}">${d.t}<span class="n">${d.k==='all'?TEAM.length:TEAM.filter(p=>p.d===d.k).length}</span></button>`).join('');
+const person=p=>`<div class="p"><div><b>${p.n}</b><small>${p.g?`<span class="g">${p.g}</span> · `:''}${p.role}${p.a.length?' · '+p.a.slice(0,2).join(', '):''}</small></div><div class="lk">${p.l?`<a href="${p.l}" target="_blank" rel="noopener">Lattes</a>`:''}${p.o?`<a href="${p.o}" target="_blank" rel="noopener">ORCID</a>`:''}${(p.x||[]).map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></div>`;
+function renderTeam(){
+ const q=norm(teamQ.value.trim());
+ const html=DEPTS.filter(d=>dept==='all'||d.k===dept).map(d=>{
+  const ps=TEAM.filter(p=>p.d===d.k&&(!q||norm(p.n+' '+p.a.join(' ')+' '+p.role).includes(q)));
+  if(!ps.length)return'';
+  return `<div class="dept"><h3>${d.t}<small>${d.c}</small></h3><p>${d.d}</p><div class="people">${ps.map(person).join('')}</div></div>`}).join('');
+ teamEl.innerHTML=html||'<p class="empty">Ninguém encontrado.</p>';
+}
+deptTabs.onclick=e=>{const b=e.target.closest('.tab');if(!b)return;dept=b.dataset.k;deptTabs.querySelectorAll('.tab').forEach(c=>c.classList.toggle('on',c===b));renderTeam()};
+teamQ.oninput=renderTeam;renderTeam();
+
+/* publicações */
+let kind='all',limit=6;
+const tabs=document.getElementById('pubTabs'),list=document.getElementById('pubs'),qIn=document.getElementById('pubq'),moreBtn=document.getElementById('moreBtn');
+tabs.innerHTML=Object.entries(KINDS).map(([k,v])=>`<button class="tab${k==='all'?' on':''}" data-k="${k}">${v}<span class="n">${k==='all'?PUBS.length:PUBS.filter(p=>p.k===k).length}</span></button>`).join('');
+function renderPubs(){
+ const q=norm(qIn.value.trim());
+ const f=PUBS.filter(p=>(kind==='all'||p.k===kind)&&(!q||norm(p.t+' '+p.au+' '+p.v).includes(q))).sort((a,b)=>b.y-a.y);
+ list.innerHTML=f.length?f.slice(0,limit).map(p=>`<li class="pub"><span class="y">${p.y}</span><div><h4>${p.t}</h4><small>${p.au}</small><small>${p.v}${p.d?` · <a href="${p.d}" target="_blank" rel="noopener">Acessar ↗</a>`:''}</small></div></li>`).join(''):'<li class="empty">Nenhuma publicação encontrada.</li>';
+ moreBtn.style.display=f.length>limit?'block':'none';moreBtn.textContent=`Mostrar mais (${f.length-limit})`;
+}
+tabs.onclick=e=>{const b=e.target.closest('.tab');if(!b)return;kind=b.dataset.k;limit=6;tabs.querySelectorAll('.tab').forEach(c=>c.classList.toggle('on',c===b));renderPubs()};
+qIn.oninput=()=>{limit=6;renderPubs()};moreBtn.onclick=()=>{limit+=8;renderPubs()};renderPubs();
+
+/* projetos */
+const Y0=2022,YN=8;
+document.getElementById('proj').innerHTML=PROJ.map(p=>`<li><div><h4>${p.t}</h4><small>${p.c} · ${p.id}</small></div><div class="track"><i style="left:${(p.s-Y0)/YN*100}%;width:${(p.e-p.s+1)/YN*100}%"></i><em style="left:${(p.s-Y0)/YN*100}%">${p.s}–${p.e}</em></div></li>`).join('');
+
+/* sessões */
+document.getElementById('sess').innerHTML=SESS.map(s=>`<li><small>${s.w}</small><h4>${s.t}</h4></li>`).join('');
+
+/* modal */
+const modal=document.getElementById('modal'),mBody=document.getElementById('mBody');let lastFocus;
+function openModal(id){const m=MODALS[id];if(!m)return;lastFocus=document.activeElement;
+ mBody.innerHTML=`<span class="kicker" style="color:var(--primary)">${m.k}</span><h3 id="mTitle">${m.t}</h3>${m.p.map(x=>`<p>${x}</p>`).join('')}${m.l?`<h4>${m.h}</h4><ul>${m.l.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}`;
+ modal.classList.add('show');document.body.style.overflow='hidden';document.getElementById('mClose').focus()}
+function closeModal(){modal.classList.remove('show');document.body.style.overflow='';lastFocus&&lastFocus.focus()}
+document.querySelectorAll('[data-modal]').forEach(b=>b.addEventListener('click',()=>openModal(b.dataset.modal)));
+document.getElementById('mClose').onclick=closeModal;
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('show'))closeModal()});
+
+/* copiar */
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copiado ✓'}catch(e){b.textContent='Selecione o texto'}setTimeout(()=>b.textContent='Copiar',1800)});
+
+/* menu */
+const burger=document.getElementById('burger');
+burger.onclick=()=>{const o=document.body.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('open');burger.setAttribute('aria-expanded',false)}));
+const links=[...document.querySelectorAll('.menu a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section[id]').forEach(s=>so.observe(s));
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
